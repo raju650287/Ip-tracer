@@ -3,12 +3,27 @@ import ipaddr from "ipaddr.js";
 export function getIPInfo(value: string) {
     try {
         const ip = ipaddr.parse(value);
+        const range = ip.range();
+
+        let type = "Special";
+
+        if (range === "unicast") {
+            type = "Public";
+        } else if (
+            range === "private" ||
+            range === "uniqueLocal"
+        ) {
+            type = "Private";
+        } else if (range === "loopback") {
+            type = "Loopback";
+        }
 
         return {
             address: value,
             version: ip.kind(),
             valid: true,
-            range: ip.range()
+            range,
+            type
         };
 
     } catch {
@@ -16,7 +31,8 @@ export function getIPInfo(value: string) {
             address: value,
             version: "unknown",
             valid: false,
-            range: "invalid"
+            range: "invalid",
+            type: "Invalid"
         };
     }
 }
