@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "vitest run"
-  },
+ "scripts": {
+  "start": "tsx src/cli/app.ts",
+  "test": "vitest run"
+},
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
