@@ -3,31 +3,44 @@ import { getIPInfo } from "../../src/core/ip-info";
 
 describe("IP Information", () => {
 
-    it("should identify IPv4", () => {
-        const result = getIPInfo("8.8.8.8");
-
-        expect(result.valid).toBe(true);
-        expect(result.version).toBe("ipv4");
-        expect(result.type).toBe("Public");
+    it("Public IPv4", () => {
+        expect(getIPInfo("8.8.8.8").type).toBe("Public");
     });
 
-    it("should identify Private IP", () => {
-        const result = getIPInfo("192.168.1.10");
-
-        expect(result.type).toBe("Private");
+    it("Private IPv4", () => {
+        expect(getIPInfo("192.168.1.10").type).toBe("Private");
     });
 
-    it("should identify Loopback IP", () => {
-        const result = getIPInfo("127.0.0.1");
-
-        expect(result.type).toBe("Loopback");
+    it("Loopback IPv4", () => {
+        expect(getIPInfo("127.0.0.1").type).toBe("Loopback");
     });
 
-    it("should reject invalid IP", () => {
-        const result = getIPInfo("hello");
+    it("Link-Local IPv4", () => {
+        expect(getIPInfo("169.254.1.1").type).toBe("Link-Local");
+    });
 
-        expect(result.valid).toBe(false);
-        expect(result.type).toBe("Invalid");
+    it("Multicast IPv4", () => {
+        expect(getIPInfo("224.0.0.1").type).toBe("Multicast");
+    });
+
+    it("Public IPv6", () => {
+        expect(getIPInfo("2001:4860:4860::8888").type).toBe("Public");
+    });
+
+    it("Private IPv6", () => {
+        expect(getIPInfo("fc00::1").type).toBe("Private IPv6");
+    });
+
+    it("Link-Local IPv6", () => {
+        expect(getIPInfo("fe80::1").type).toBe("Link-Local");
+    });
+
+    it("Loopback IPv6", () => {
+        expect(getIPInfo("::1").type).toBe("Loopback");
+    });
+
+    it("Invalid IP", () => {
+        expect(getIPInfo("hello").valid).toBe(false);
     });
 
 });

@@ -5,25 +5,28 @@ export function getIPInfo(value: string) {
         const ip = ipaddr.parse(value);
         const range = ip.range();
 
-        let type = "Special";
-
-        if (range === "unicast") {
-            type = "Public";
-        } else if (
-            range === "private" ||
-            range === "uniqueLocal"
-        ) {
-            type = "Private";
-        } else if (range === "loopback") {
-            type = "Loopback";
-        }
+        const classifications: Record<string, string> = {
+            unicast: "Public",
+            private: "Private",
+            uniqueLocal: "Private IPv6",
+            loopback: "Loopback",
+            linkLocal: "Link-Local",
+            multicast: "Multicast",
+            broadcast: "Broadcast",
+            unspecified: "Unspecified",
+            reserved: "Reserved",
+            ipv4Mapped: "IPv4-Mapped IPv6",
+            rfc6052: "NAT64",
+            "6to4": "6to4",
+            teredo: "Teredo"
+        };
 
         return {
             address: value,
             version: ip.kind(),
             valid: true,
             range,
-            type
+            type: classifications[range] ?? "Special"
         };
 
     } catch {
