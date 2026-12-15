@@ -1,4 +1,4 @@
-
+import { getDNSInfo } from "../libs/dns";
 import { showMenu } from "./menu";
 
 import { getIPv4, getIPv6 } from "../libs/ip";
@@ -108,6 +108,27 @@ async function main() {
 
                     break;
                 }
+case "7": {
+    const domain = await ask("Enter Domain: ");
+
+    if (!domain) {
+        console.log("Domain cannot be empty");
+        break;
+    }
+
+    const dns = await getDNSInfo(domain);
+
+    console.log("\n--- DNS INFORMATION ---");
+    console.log("Domain:", dns.domain);
+    console.log("IPv4:", dns.ipv4);
+    console.log("IPv6:", dns.ipv6);
+
+    if (dns.ipv4.length === 0 && dns.ipv6.length === 0) {
+        console.log("No DNS records found");
+    }
+
+    break;
+}
 
                 case "6":
                     console.log("\nThank you for using IP Checker!");
